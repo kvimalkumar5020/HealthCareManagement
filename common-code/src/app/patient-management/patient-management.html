@@ -1,0 +1,232 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <i class="fa-solid fa-hospital-user"></i>
+    <span>Healthcare System</span>
+  </div>
+  <ul class="navbar-links">
+    <li>
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <i class="fa-solid fa-gauge-high"></i> Dashboard
+      </a>
+    </li>
+    <li>
+      <a routerLink="/patient-management" routerLinkActive="active">
+        <i class="fa-solid fa-user-injured"></i> Patient Management
+      </a>
+    </li>
+    <li>
+      <a routerLink="/appointment" routerLinkActive="active">
+        <i class="fa-solid fa-calendar-check"></i> Appointments
+      </a>
+    </li>
+  </ul>
+     <button class="btn-logout" (click)="logout()">
+    <i class="fa-solid fa-right-from-bracket"></i> Logout
+  </button>
+</nav>
+<div class="pm-page">
+  <!-- Tab Buttons -->
+  <div class="tab-row">
+    <button
+      class="tab-btn"
+      [class.active]="activeTab === 'register'"
+      (click)="setTab('register')"
+    >
+      <i class="fa-solid fa-user-plus"></i> Register New Patient
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="activeTab === 'search'"
+      (click)="setTab('search')"
+    >
+      <i class="fa-solid fa-magnifying-glass"></i> Search Patient
+    </button>
+  </div>
+
+  <!-- REGISTER TAB -->
+  <div class="pm-form-wrapper" *ngIf="activeTab === 'register'">
+    <div class="pm-form-card">
+
+      <div class="form-section-title">
+        <i class="fa-solid fa-user-plus"></i>
+        <h2>Register New Patient</h2>
+      </div>
+
+      <!-- Patient ID -->
+      <div class="form-group full-width">
+        <label>Patient ID</label>
+        <input type="text" [value]="patientId" readonly class="readonly-field" />
+      </div>
+
+      <!-- Full Name + Aadhar -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" placeholder="Enter full name" [(ngModel)]="fullName" name="fullName" />
+        </div>
+        <div class="form-group">
+          <label>Aadhar Number</label>
+          <input type="text" placeholder="12-digit Aadhar Number" [(ngModel)]="aadharNumber" name="aadharNumber" />
+        </div>
+      </div>
+
+      <!-- DOB + Age + Gender -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date of Birth <span class="req">*</span></label>
+          <input type="date" [(ngModel)]="dob" name="dob" (change)="calculateAge()" />
+        </div>
+        <div class="form-group">
+          <label>Age</label>
+          <input type="text" placeholder="Auto-calculated" [(ngModel)]="age" name="age" readonly class="readonly-field" />
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select [(ngModel)]="gender" name="gender">
+            <option value="" disabled selected>Select Gender</option>
+            <option *ngFor="let g of genders" [value]="g">{{ g }}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Blood Group + Mobile + Email -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Blood Group <span class="req">*</span></label>
+          <select [(ngModel)]="bloodGroup" name="bloodGroup">
+            <option value="" disabled selected>Select Blood Group</option>
+            <option *ngFor="let b of bloodGroups" [value]="b">{{ b }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number <span class="req">*</span></label>
+          <input type="text" placeholder="10-digit mobile number" [(ngModel)]="mobileNumber" name="mobileNumber" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="email@example.com" [(ngModel)]="email" name="email" />
+        </div>
+      </div>
+
+      <!-- Address Information -->
+      <div class="section-label">Address Information</div>
+      <div class="form-group full-width">
+        <label>Address</label>
+        <textarea rows="2" placeholder="Street address" [(ngModel)]="address" name="address"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" placeholder="City" [(ngModel)]="city" name="city" />
+        </div>
+        <div class="form-group">
+          <label>State</label>
+          <input type="text" placeholder="State" [(ngModel)]="state" name="state" />
+        </div>
+        <div class="form-group">
+          <label>Pin Code</label>
+          <input type="text" placeholder="6-digit pin code" [(ngModel)]="pinCode" name="pinCode" />
+        </div>
+      </div>
+
+      <!-- Medical Information -->
+      <div class="section-label">Medical Information</div>
+      <div class="form-group full-width">
+        <label>Medical History / Allergies / Notes</label>
+        <textarea rows="3" placeholder="Any existing conditions, allergies, or important medical notes"
+          [(ngModel)]="medicalHistory" name="medicalHistory"></textarea>
+      </div>
+
+      <!-- Emergency Contact -->
+      <div class="section-label">Emergency Contact</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Contact Name</label>
+          <input type="text" placeholder="Emergency contact name" [(ngModel)]="contactName" name="contactName" />
+        </div>
+        <div class="form-group">
+          <label>Relationship</label>
+          <input type="text" placeholder="e.g. Spouse, Parent, Sibling" [(ngModel)]="relationship" name="relationship" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Contact Mobile</label>
+          <input type="text" placeholder="10-digit mobile number" [(ngModel)]="contactMobile" name="contactMobile" />
+        </div>
+        <div class="form-group">
+          <label>Alternate Mobile</label>
+          <input type="text" placeholder="10-digit mobile number" [(ngModel)]="alternateMobile" name="alternateMobile" />
+        </div>
+      </div>
+
+      <!-- Insurance Information -->
+      <div class="section-label">Insurance Information (Optional)</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Insurance Provider</label>
+          <input type="text" placeholder="Insurance company name" [(ngModel)]="insuranceProvider" name="insuranceProvider" />
+        </div>
+        <div class="form-group">
+          <label>Policy Number</label>
+          <input type="text" placeholder="Policy number" [(ngModel)]="policyNumber" name="policyNumber" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Policy Start Date</label>
+          <input type="date" [(ngModel)]="policyStartDate" name="policyStartDate" />
+        </div>
+        <div class="form-group">
+          <label>Policy End Date</label>
+          <input type="date" [(ngModel)]="policyEndDate" name="policyEndDate" />
+        </div>
+        <div class="form-group">
+          <label>Coverage Amount</label>
+          <input type="text" placeholder="Coverage amount" [(ngModel)]="coverageAmount" name="coverageAmount" />
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button class="btn-save" (click)="onSavePatient()">
+          <i class="fa-solid fa-floppy-disk"></i> Save Patient
+        </button>
+        <button class="btn-reset" (click)="onReset()">
+          <i class="fa-solid fa-rotate"></i> Reset
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SEARCH TAB -->
+  <div class="pm-form-wrapper" *ngIf="activeTab === 'search'">
+    <div class="pm-form-card">
+      <div class="form-section-title">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <h2>Search Patient</h2>
+      </div>
+      <div class="search-row">
+        <input
+          type="text"
+          placeholder="Search by Patient ID, Name, or Mobile Number"
+          [(ngModel)]="searchQuery"
+          name="searchQuery"
+          class="search-input"
+        />
+        <button class="btn-search" (click)="onSearch()">
+          <i class="fa-solid fa-magnifying-glass"></i> Search
+        </button>
+      </div>
+      <div class="no-results">
+        <i class="fa-solid fa-users-slash no-results-icon"></i>
+        <p>No patients found. Try a different search term.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+<div class="page-content">
+  <router-outlet></router-outlet>
+</div>

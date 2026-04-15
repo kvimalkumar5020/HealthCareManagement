@@ -1,0 +1,154 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <i class="fa-solid fa-hospital-user"></i>
+    <span>Healthcare System</span>
+  </div>
+  <ul class="navbar-links">
+    <li>
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <i class="fa-solid fa-gauge-high"></i> Dashboard
+      </a>
+    </li>
+    <li>
+      <a routerLink="/patient-management" routerLinkActive="active">
+        <i class="fa-solid fa-user-injured"></i> Patient Management
+      </a>
+    </li>
+    <li>
+      <a routerLink="/appointment" routerLinkActive="active">
+        <i class="fa-solid fa-calendar-check"></i> Appointments
+      </a>
+    </li>
+  </ul>
+  <button class="btn-logout" (click)="logout()">
+    <i class="fa-solid fa-right-from-bracket"></i> Logout
+  </button>
+</nav>
+
+
+<div class="appointment-page">
+  <!-- MENU VIEW: 4 cards -->
+  <div class="appt-menu" *ngIf="view === 'menu'">
+    <div
+      class="appt-card"
+      *ngFor="let card of cards"
+      (click)="setView(card.view)"
+    >
+      <i [class]="card.icon + ' appt-card-icon'"></i>
+      <h3>{{ card.title }}</h3>
+      <p>{{ card.desc }}</p>
+    </div>
+  </div>
+
+  <!-- BOOK APPOINTMENT FORM -->
+  <div class="book-form-wrapper" *ngIf="view === 'book'">
+    <div class="book-form-card">
+      <div class="form-section-title">
+        <i class="fa-solid fa-calendar-plus"></i>
+        <h2>Book New Appointment</h2>
+      </div>
+      <hr />
+
+      <!-- Patient Information -->
+      <div class="section-heading">Patient Information</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Search Patient <span class="req">*</span></label>
+          <input type="text" placeholder="Search by Patient ID, Name, or Mobile Number"
+            [(ngModel)]="searchPatient" name="searchPatient" />
+        </div>
+        <div class="form-group sm">
+          <label>Selected Patient ID</label>
+          <input type="text" [(ngModel)]="selectedPatientId" name="selectedPatientId" />
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- Appointment Details -->
+      <div class="section-heading">Appointment Details</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Department <span class="req">*</span></label>
+          <select [(ngModel)]="department" name="department">
+            <option value="" disabled selected>Select Department</option>
+            <option *ngFor="let d of departments" [value]="d">{{ d }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Doctor <span class="req">*</span></label>
+          <select [(ngModel)]="doctor" name="doctor">
+            <option value="" disabled selected>Select Doctor</option>
+            <option *ngFor="let doc of doctors" [value]="doc">{{ doc }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Appointment Date <span class="req">*</span></label>
+          <input type="date" [(ngModel)]="appointmentDate" name="appointmentDate" />
+        </div>
+        <div class="form-group">
+          <label>Appointment Time <span class="req">*</span></label>
+          <input type="time" [(ngModel)]="appointmentTime" name="appointmentTime" />
+        </div>
+        <div class="form-group">
+          <label>Appointment Type <span class="req">*</span></label>
+          <select [(ngModel)]="appointmentType" name="appointmentType">
+            <option value="" disabled selected>Select Type</option>
+            <option *ngFor="let t of appointmentTypes" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Symptoms -->
+      <div class="form-group full-width">
+        <label>Symptoms / Reason for Visit</label>
+        <textarea
+          rows="3"
+          placeholder="Describe symptoms or reason for appointment"
+          [(ngModel)]="symptoms"
+          name="symptoms"
+        ></textarea>
+      </div>
+
+      <!-- Emergency checkbox -->
+      <div class="emergency-check">
+        <input type="checkbox" id="emergency" [(ngModel)]="isEmergency" name="isEmergency" />
+        <label for="emergency">Mark as Emergency Appointment</label>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- Action Buttons -->
+      <div class="form-actions">
+        <button class="btn-confirm" (click)="onConfirm()">
+          <i class="fa-solid fa-check"></i> Confirm Appointment
+        </button>
+        <button class="btn-reset" (click)="onReset()">
+          <i class="fa-solid fa-rotate"></i> Reset
+        </button>
+        <button class="btn-back" (click)="goBack()">
+          <i class="fa-solid fa-arrow-left"></i> Back
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLACEHOLDER for other views -->
+  <div class="placeholder-view" *ngIf="view !== 'menu' && view !== 'book'">
+    <div class="placeholder-card">
+      <i class="fa-solid fa-tools placeholder-icon"></i>
+      <h3>{{ view | titlecase }} - Coming Soon</h3>
+      <p>This section is under development.</p>
+      <button class="btn-back" (click)="goBack()">
+        <i class="fa-solid fa-arrow-left"></i> Back
+      </button>
+    </div>
+  </div>
+
+</div>
+<div class="page-content">
+  <router-outlet></router-outlet>
+</div>

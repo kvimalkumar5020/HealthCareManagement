@@ -1,0 +1,71 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <i class="fa-solid fa-hospital-user"></i>
+    <span>Healthcare System</span>
+  </div>
+  <ul class="navbar-links">
+    <li>
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <i class="fa-solid fa-gauge-high"></i> Dashboard
+      </a>
+    </li>
+    <li>
+      <a routerLink="/patient-management" routerLinkActive="active">
+        <i class="fa-solid fa-user-injured"></i> Patient Management
+      </a>
+    </li>
+    <li>
+      <a routerLink="/appointment" routerLinkActive="active">
+        <i class="fa-solid fa-calendar-check"></i> Appointments
+      </a>
+    </li>
+  </ul>
+    <button class="btn-logout" (click)="logout()">
+    <i class="fa-solid fa-right-from-bracket"></i> Logout
+  </button>
+</nav>
+<div class="dashboard-page">
+  <!-- Main Content -->
+  <div class="dashboard-content">
+
+    <div class="dash-title">
+      <h2>Dashboard</h2>
+      <p>Select a module to get started</p>
+    </div>
+
+    <!-- Module Cards Grid -->
+    <div class="module-grid">
+      <a
+        *ngFor="let mod of modules"
+        [routerLink]="mod.route"
+        class="module-card"
+      >
+        <div class="card-top">
+          <i [class]="mod.icon + ' module-icon'"></i>
+          <i class="fa-solid fa-arrow-right arrow-icon"></i>
+        </div>
+        <h3>{{ mod.title }}</h3>
+        <p>{{ mod.desc }}</p>
+      </a>
+    </div>
+
+    <!-- Quick Overview -->
+    <div class="overview-section">
+      <h3>Quick Overview</h3>
+      <div class="stats-row">
+        <div class="stat-card" *ngFor="let stat of stats">
+          <i [class]="stat.icon + ' stat-icon'"></i>
+          <div class="stat-info">
+            <span class="stat-value">{{ stat.value }}</span>
+            <span class="stat-label">{{ stat.label }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="page-content">
+  <router-outlet></router-outlet>
+</div>
+
